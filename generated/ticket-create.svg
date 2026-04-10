@@ -1,0 +1,55 @@
+<svg width="1440" height="1024" viewBox="0 0 1440 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="1024" fill="#F5F7FB"/>
+  <rect width="220" height="1024" fill="#111827"/>
+  <text x="32" y="52" fill="white" font-size="24" font-family="Arial, sans-serif" font-weight="700">工单平台</text>
+
+  <rect x="220" y="0" width="1220" height="68" fill="white"/>
+  <line x1="220" y1="68.5" x2="1440" y2="68.5" stroke="#E5E7EB"/>
+  <text x="252" y="42" fill="#111827" font-size="28" font-family="Arial, sans-serif" font-weight="700">创建工单</text>
+
+  <rect x="252" y="96" width="840" height="860" rx="16" fill="white" stroke="#E5E7EB"/>
+  <text x="284" y="138" fill="#111827" font-size="22" font-family="Arial, sans-serif" font-weight="700">新建工单表单</text>
+
+  <text x="284" y="190" fill="#6B7280" font-size="14" font-family="Arial, sans-serif">工单标题</text>
+  <rect x="284" y="204" width="360" height="48" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="304" y="234" fill="#94A3B8" font-size="14" font-family="Arial, sans-serif">请输入工单标题</text>
+
+  <text x="676" y="190" fill="#6B7280" font-size="14" font-family="Arial, sans-serif">优先级</text>
+  <rect x="676" y="204" width="384" height="48" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="696" y="234" fill="#94A3B8" font-size="14" font-family="Arial, sans-serif">高 / 中 / 低</text>
+
+  <text x="284" y="290" fill="#6B7280" font-size="14" font-family="Arial, sans-serif">问题分类</text>
+  <rect x="284" y="304" width="360" height="48" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="304" y="334" fill="#94A3B8" font-size="14" font-family="Arial, sans-serif">系统问题 / 需求 / 咨询</text>
+
+  <text x="676" y="290" fill="#6B7280" font-size="14" font-family="Arial, sans-serif">指派给</text>
+  <rect x="676" y="304" width="384" height="48" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="696" y="334" fill="#94A3B8" font-size="14" font-family="Arial, sans-serif">选择负责人</text>
+
+  <text x="284" y="390" fill="#6B7280" font-size="14" font-family="Arial, sans-serif">问题描述</text>
+  <rect x="284" y="404" width="776" height="180" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="304" y="438" fill="#94A3B8" font-size="14" font-family="Arial, sans-serif">请输入问题详情、复现步骤、影响范围等内容</text>
+
+  <text x="284" y="622" fill="#6B7280" font-size="14" font-family="Arial, sans-serif">附件上传</text>
+  <rect x="284" y="636" width="776" height="120" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="6 6"/>
+  <text x="560" y="700" fill="#64748B" font-size="16" font-family="Arial, sans-serif">点击或拖拽上传截图 / 文档</text>
+
+  <rect x="860" y="884" width="96" height="40" rx="10" fill="white" stroke="#D1D5DB"/>
+  <text x="892" y="909" fill="#374151" font-size="14" font-family="Arial, sans-serif">取消</text>
+  <rect x="964" y="884" width="96" height="40" rx="10" fill="#2563EB"/>
+  <text x="992" y="909" fill="white" font-size="14" font-family="Arial, sans-serif">提交</text>
+
+  <rect x="1120" y="96" width="268" height="420" rx="16" fill="white" stroke="#E5E7EB"/>
+  <text x="1148" y="138" fill="#111827" font-size="20" font-family="Arial, sans-serif" font-weight="700">填写说明</text>
+  <text x="1148" y="188" fill="#374151" font-size="14" font-family="Arial, sans-serif">1. 标题尽量简明，便于检索</text>
+  <text x="1148" y="224" fill="#374151" font-size="14" font-family="Arial, sans-serif">2. 描述写清问题现象与步骤</text>
+  <text x="1148" y="260" fill="#374151" font-size="14" font-family="Arial, sans-serif">3. 高优问题建议附截图</text>
+  <text x="1148" y="296" fill="#374151" font-size="14" font-family="Arial, sans-serif">4. 可按分类自动分配处理人</text>
+
+  <rect x="1120" y="540" width="268" height="220" rx="16" fill="white" stroke="#E5E7EB"/>
+  <text x="1148" y="582" fill="#111827" font-size="20" font-family="Arial, sans-serif" font-weight="700">系统预览</text>
+  <rect x="1148" y="616" width="212" height="36" rx="18" fill="#DBEAFE"/>
+  <text x="1216" y="639" fill="#1D4ED8" font-size="13" font-family="Arial, sans-serif">自动分配规则</text>
+  <text x="1148" y="690" fill="#6B7280" font-size="14" font-family="Arial, sans-serif">预计响应 SLA：2 小时</text>
+  <text x="1148" y="726" fill="#6B7280" font-size="14" font-family="Arial, sans-serif">预计关闭 SLA：24 小时</text>
+</svg>
