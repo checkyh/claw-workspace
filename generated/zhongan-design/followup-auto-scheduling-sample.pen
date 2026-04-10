@@ -240,7 +240,8 @@
               "fill": "$color.textSecondary",
               "textGrowth": "auto"
             }
-          ]
+          ],
+          "layout": "none"
         },
         {
           "id": "top-divider",
@@ -1369,7 +1370,8 @@
           "fill": "$color.textPrimary",
           "textGrowth": "auto"
         }
-      ]
+      ],
+      "layout": "none"
     }
   ]
 }
