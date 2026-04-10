@@ -357,6 +357,7 @@ state.info = #3B82F6
    - `generated/zhongan-design/list-page-sample-v2.html`
 3. 新设计不得偏离当前确定的正式方向
 4. 若有新的探索版，必须明确标注为“探索稿”，不能覆盖正式规范
+5. 设计结果在可交付为结构化设计文件时，默认按 pencil.dev 的 `.pen` 格式输出
 
 ---
 
