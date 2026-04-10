@@ -1,41 +1,127 @@
 {
   "version": "2.10",
   "variables": {
-    "color.brand": { "type": "color", "value": "#12C286" },
-    "color.brandSubtle": { "type": "color", "value": "#EAF8F3" },
-    "color.deep": { "type": "color", "value": "#44546A" },
-    "color.textPrimary": { "type": "color", "value": "#17202A" },
-    "color.textSecondary": { "type": "color", "value": "#6E7781" },
-    "color.textTertiary": { "type": "color", "value": "#8C97A5" },
-    "color.bgPage": { "type": "color", "value": "#F6F8FB" },
-    "color.bgCard": { "type": "color", "value": "#FFFFFF" },
-    "color.bgSubtle": { "type": "color", "value": "#F7F9FC" },
-    "color.border": { "type": "color", "value": "#DDE5EC" },
-    "color.borderLight": { "type": "color", "value": "#E8EDF3" },
-    "color.successBg": { "type": "color", "value": "#EAF8F3" },
-    "color.successText": { "type": "color", "value": "#0F9F70" },
-    "color.warningBg": { "type": "color", "value": "#FFF7D6" },
-    "color.warningText": { "type": "color", "value": "#A26D00" },
-    "color.errorBg": { "type": "color", "value": "#FDECEE" },
-    "color.errorText": { "type": "color", "value": "#D63A49" },
-    "color.infoBg": { "type": "color", "value": "#EEF4FF" },
-    "color.infoText": { "type": "color", "value": "#3B82F6" },
-    "font.family": { "type": "string", "value": "Inter, PingFang SC, Microsoft YaHei, sans-serif" },
-    "font.title": { "type": "number", "value": 30 },
-    "font.section": { "type": "number", "value": 18 },
-    "font.body": { "type": "number", "value": 14 },
-    "font.small": { "type": "number", "value": 12 },
-    "font.num": { "type": "number", "value": 26 },
-    "radius.card": { "type": "number", "value": 24 },
-    "radius.panel": { "type": "number", "value": 20 },
-    "radius.control": { "type": "number", "value": 12 },
-    "radius.pill": { "type": "number", "value": 14 }
+    "color.brand": {
+      "type": "color",
+      "value": "#12C286"
+    },
+    "color.brandSubtle": {
+      "type": "color",
+      "value": "#EAF8F3"
+    },
+    "color.deep": {
+      "type": "color",
+      "value": "#44546A"
+    },
+    "color.textPrimary": {
+      "type": "color",
+      "value": "#17202A"
+    },
+    "color.textSecondary": {
+      "type": "color",
+      "value": "#6E7781"
+    },
+    "color.textTertiary": {
+      "type": "color",
+      "value": "#8C97A5"
+    },
+    "color.bgPage": {
+      "type": "color",
+      "value": "#F6F8FB"
+    },
+    "color.bgCard": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "color.bgSubtle": {
+      "type": "color",
+      "value": "#F7F9FC"
+    },
+    "color.border": {
+      "type": "color",
+      "value": "#DDE5EC"
+    },
+    "color.borderLight": {
+      "type": "color",
+      "value": "#E8EDF3"
+    },
+    "color.successBg": {
+      "type": "color",
+      "value": "#EAF8F3"
+    },
+    "color.successText": {
+      "type": "color",
+      "value": "#0F9F70"
+    },
+    "color.warningBg": {
+      "type": "color",
+      "value": "#FFF7D6"
+    },
+    "color.warningText": {
+      "type": "color",
+      "value": "#A26D00"
+    },
+    "color.errorBg": {
+      "type": "color",
+      "value": "#FDECEE"
+    },
+    "color.errorText": {
+      "type": "color",
+      "value": "#D63A49"
+    },
+    "color.infoBg": {
+      "type": "color",
+      "value": "#EEF4FF"
+    },
+    "color.infoText": {
+      "type": "color",
+      "value": "#3B82F6"
+    },
+    "font.family": {
+      "type": "string",
+      "value": "Inter, PingFang SC, Microsoft YaHei, sans-serif"
+    },
+    "font.title": {
+      "type": "number",
+      "value": 30
+    },
+    "font.section": {
+      "type": "number",
+      "value": 18
+    },
+    "font.body": {
+      "type": "number",
+      "value": 14
+    },
+    "font.small": {
+      "type": "number",
+      "value": 12
+    },
+    "font.num": {
+      "type": "number",
+      "value": 26
+    },
+    "radius.card": {
+      "type": "number",
+      "value": 24
+    },
+    "radius.panel": {
+      "type": "number",
+      "value": 20
+    },
+    "radius.control": {
+      "type": "number",
+      "value": 12
+    },
+    "radius.pill": {
+      "type": "number",
+      "value": 14
+    }
   },
   "children": [
     {
       "id": "followup-auto-scheduling-page",
       "type": "frame",
-      "name": "回访平台 / 自动排单",
       "x": 0,
       "y": 0,
       "width": 1440,
@@ -71,7 +157,8 @@
               "fontSize": 18,
               "fontWeight": "600",
               "fill": "$color.textPrimary",
-              "textGrowth": "auto"
+              "textGrowth": "auto",
+              "lineHeight": 26.1
             },
             {
               "id": "brand-subtitle",
@@ -217,7 +304,10 @@
           "effect": {
             "type": "shadow",
             "shadowType": "outer",
-            "offset": { "x": 0, "y": 8 },
+            "offset": {
+              "x": 0,
+              "y": 8
+            },
             "blur": 18,
             "color": "#1F23290F"
           }
@@ -330,7 +420,10 @@
           "effect": {
             "type": "shadow",
             "shadowType": "outer",
-            "offset": { "x": 0, "y": 2 },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
             "blur": 8,
             "color": "#1F23290D"
           }
@@ -369,7 +462,8 @@
           "fontSize": 13,
           "fontWeight": "600",
           "fill": "$color.brand",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 18.85
         },
         {
           "id": "kpi-2-card",
@@ -383,7 +477,10 @@
           "effect": {
             "type": "shadow",
             "shadowType": "outer",
-            "offset": { "x": 0, "y": 2 },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
             "blur": 8,
             "color": "#1F23290D"
           }
@@ -422,7 +519,8 @@
           "fontSize": 13,
           "fontWeight": "600",
           "fill": "$color.brand",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 18.85
         },
         {
           "id": "kpi-3-card",
@@ -436,7 +534,10 @@
           "effect": {
             "type": "shadow",
             "shadowType": "outer",
-            "offset": { "x": 0, "y": 2 },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
             "blur": 8,
             "color": "#1F23290D"
           }
@@ -475,7 +576,8 @@
           "fontSize": 13,
           "fontWeight": "600",
           "fill": "$color.warningText",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 18.85
         },
         {
           "id": "kpi-4-card",
@@ -489,7 +591,10 @@
           "effect": {
             "type": "shadow",
             "shadowType": "outer",
-            "offset": { "x": 0, "y": 2 },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
             "blur": 8,
             "color": "#1F23290D"
           }
@@ -528,7 +633,8 @@
           "fontSize": 13,
           "fontWeight": "600",
           "fill": "$color.errorText",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 18.85
         },
         {
           "id": "filter-card",
@@ -542,7 +648,10 @@
           "effect": {
             "type": "shadow",
             "shadowType": "outer",
-            "offset": { "x": 0, "y": 2 },
+            "offset": {
+              "x": 0,
+              "y": 2
+            },
             "blur": 8,
             "color": "#1F23290D"
           }
@@ -556,7 +665,10 @@
           "height": 42,
           "cornerRadius": 12,
           "fill": "$color.bgCard",
-          "stroke": { "thickness": 1, "fill": "$color.border" }
+          "stroke": {
+            "thickness": 1,
+            "fill": "$color.border"
+          }
         },
         {
           "id": "filter-input-1-label",
@@ -579,7 +691,10 @@
           "height": 42,
           "cornerRadius": 12,
           "fill": "$color.bgCard",
-          "stroke": { "thickness": 1, "fill": "$color.border" }
+          "stroke": {
+            "thickness": 1,
+            "fill": "$color.border"
+          }
         },
         {
           "id": "filter-input-2-label",
@@ -602,7 +717,10 @@
           "height": 42,
           "cornerRadius": 12,
           "fill": "$color.bgCard",
-          "stroke": { "thickness": 1, "fill": "$color.border" }
+          "stroke": {
+            "thickness": 1,
+            "fill": "$color.border"
+          }
         },
         {
           "id": "filter-input-3-label",
@@ -625,7 +743,10 @@
           "height": 42,
           "cornerRadius": 12,
           "fill": "$color.bgCard",
-          "stroke": { "thickness": 1, "fill": "$color.border" }
+          "stroke": {
+            "thickness": 1,
+            "fill": "$color.border"
+          }
         },
         {
           "id": "filter-input-4-label",
@@ -648,7 +769,10 @@
           "height": 42,
           "cornerRadius": 12,
           "fill": "$color.bgCard",
-          "stroke": { "thickness": 1, "fill": "$color.border" }
+          "stroke": {
+            "thickness": 1,
+            "fill": "$color.border"
+          }
         },
         {
           "id": "reset-btn-label",
@@ -709,7 +833,10 @@
           "effect": {
             "type": "shadow",
             "shadowType": "outer",
-            "offset": { "x": 0, "y": 8 },
+            "offset": {
+              "x": 0,
+              "y": 8
+            },
             "blur": 18,
             "color": "#1F23290F"
           }
@@ -758,7 +885,8 @@
           "fontSize": 13,
           "fontWeight": "600",
           "fill": "$color.textTertiary",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 18.85
         },
         {
           "id": "h-customer",
@@ -770,7 +898,8 @@
           "fontSize": 13,
           "fontWeight": "600",
           "fill": "$color.textTertiary",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 18.85
         },
         {
           "id": "h-status",
@@ -782,7 +911,8 @@
           "fontSize": 13,
           "fontWeight": "600",
           "fill": "$color.textTertiary",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 18.85
         },
         {
           "id": "h-agent",
@@ -794,7 +924,8 @@
           "fontSize": 13,
           "fontWeight": "600",
           "fill": "$color.textTertiary",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 18.85
         },
         {
           "id": "h-rule",
@@ -806,7 +937,8 @@
           "fontSize": 13,
           "fontWeight": "600",
           "fill": "$color.textTertiary",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 18.85
         },
         {
           "id": "h-operation",
@@ -818,7 +950,8 @@
           "fontSize": 13,
           "fontWeight": "600",
           "fill": "$color.textTertiary",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 18.85
         },
         {
           "id": "row-line-1",
@@ -827,7 +960,10 @@
           "y": 708.5,
           "width": 1092,
           "height": 0,
-          "stroke": { "thickness": 1, "fill": "$color.borderLight" }
+          "stroke": {
+            "thickness": 1,
+            "fill": "$color.borderLight"
+          }
         },
         {
           "id": "row-line-2",
@@ -836,7 +972,10 @@
           "y": 764.5,
           "width": 1092,
           "height": 0,
-          "stroke": { "thickness": 1, "fill": "$color.borderLight" }
+          "stroke": {
+            "thickness": 1,
+            "fill": "$color.borderLight"
+          }
         },
         {
           "id": "row-line-3",
@@ -845,7 +984,10 @@
           "y": 820.5,
           "width": 1092,
           "height": 0,
-          "stroke": { "thickness": 1, "fill": "$color.borderLight" }
+          "stroke": {
+            "thickness": 1,
+            "fill": "$color.borderLight"
+          }
         },
         {
           "id": "r1-id",
@@ -891,7 +1033,8 @@
           "fontSize": 12,
           "fontWeight": "600",
           "fill": "$color.successText",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 17.4
         },
         {
           "id": "r1-agent",
@@ -985,7 +1128,8 @@
           "fontSize": 12,
           "fontWeight": "600",
           "fill": "$color.warningText",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 17.4
         },
         {
           "id": "r2-agent",
@@ -1079,7 +1223,8 @@
           "fontSize": 12,
           "fontWeight": "600",
           "fill": "$color.errorText",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 17.4
         },
         {
           "id": "r3-agent",
@@ -1173,7 +1318,8 @@
           "fontSize": 12,
           "fontWeight": "600",
           "fill": "$color.infoText",
-          "textGrowth": "auto"
+          "textGrowth": "auto",
+          "lineHeight": 17.4
         },
         {
           "id": "r4-agent",
