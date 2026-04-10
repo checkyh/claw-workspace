@@ -12,7 +12,7 @@ description: 资产自动分析技能，用于 /home/ubuntu/AssetManage-main 项
 
 | 模式 | 场景 | 命令 |
 |------|------|------|
-| **full**（推荐） | 首次 / 隔天首次 / 价格缓存过期 | 见下方第零步 + 第一步 |
+| **full**（推荐） | 首次 / 隔天首次 / 价格缓存过期；需要自动回测 + 信号 + 技术摘要一体化输出 | `./venv-run src/analyzers/data_analyzer.py full` |
 | **quick** | 日内多次查看，跳过回测 | `./venv-run src/analyzers/data_analyzer.py quick` |
 
 ## 标准流程
@@ -30,10 +30,10 @@ with get_db() as conn:
 "
 ```
 
-- 如果 `最新日期 < 今天` → 必须执行第零步
-- 如果 `最新日期 == 今天` → 可跳到第一步（quick 模式）
+- 如果 `最新日期 < 今天` → 先清理价格缓存，再直接运行 `full`（`full` 内部已包含回测）
+- 如果 `最新日期 == 今天` → 运行 `quick`
 
-### 第零步：更新策略信号数据
+### 首次 / 隔天首次（推荐 full）
 
 ```bash
 cd /home/ubuntu/AssetManage-main
@@ -41,15 +41,15 @@ cd /home/ubuntu/AssetManage-main
 # 1. 清理价格缓存
 ./venv-run python -c "from src.backtest.price_cache import get_price_cache; get_price_cache().clear_cache()"
 
-# 2. 运行回测（约需数分钟，更新 trades 表）
-./venv-run strategy_cli.py backtest --assets assets.json --lookback 252
+# 2. 直接运行 full（内部会自动回测，避免外部重复回测）
+./venv-run src/analyzers/data_analyzer.py full
 ```
 
-### 第一步：运行 full 分析
+### 日内多次查看（quick）
 
 ```bash
 cd /home/ubuntu/AssetManage-main
-./venv-run src/analyzers/data_analyzer.py full
+./venv-run src/analyzers/data_analyzer.py quick
 ```
 
 输出包含：策略信号（买入/卖出建议）+ 技术数据摘要（技术评分、趋势类型）。
