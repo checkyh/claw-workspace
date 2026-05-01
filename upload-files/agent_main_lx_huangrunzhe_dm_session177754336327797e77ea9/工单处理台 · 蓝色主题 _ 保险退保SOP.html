@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<!-- saved from url=(0169)file:///C:/Users/huangrunzhe/Documents/WXWork/1688855505856616/Cache/File/2026-04/%E8%BF%9F%E6%BB%9E%E6%9C%8D%E5%8A%A1-%E5%B7%A5%E5%8D%95%E5%B7%A5%E4%BD%9C%E5%8F%B0.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>工单处理台 · 蓝色主题 | 保险退保SOP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, 'Inter', system-ui, sans-serif;
+            background: #eef2ff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .workstation {
+            width: 1400px;
+            max-width: 98vw;
+            height: 90vh;
+            min-height: 700px;
+            background: #fff;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* 左侧竖向页签（蓝色主题） */
+        .vertical-tabs {
+            width: 260px;
+            background: #f8fafc;
+            border-right: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .tabs-header {
+            padding: 20px 16px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tabs-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e40af;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tabs-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 10px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tab-item {
+            background: white;
+            border-radius: 16px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        .tab-item:hover {
+            border-color: #2d8cff;
+            transform: translateX(2px);
+        }
+
+        .tab-item.active {
+            background: #eef2ff;
+            border-left: 3px solid #2d8cff;
+            border-color: #2d8cff;
+            box-shadow: 0 2px 6px rgba(45,140,255,0.1);
+        }
+
+        /* 未读红点（绝对定位在右上角） */
+        .unread-dot {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 8px;
+            height: 8px;
+            background-color: #ef4444;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1px #fff;
+        }
+
+        .tab-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            margin-right: 8px;
+        }
+
+        .tab-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .badge-sm {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 30px;
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .badge-sm.urgent { background: #ffe8e6; color: #e5452c; }
+        .badge-sm.warning { background: #fff0db; color: #f97316; }
+        .badge-sm.normal { background: #e6f7ec; color: #2e7d32; }
+        .badge-sm.timeout { background: #ffedea; color: #c0392b; }
+        .badge-sm.finished { background: #e0f2fe; color: #0c6b9e; }
+
+        .tab-footer {
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 8px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* 右侧内容区 */
+        .content-panel {
+            flex: 1;
+            background: #fff;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content {
+            padding: 24px 28px 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 16px;
+        }
+        .action-btn {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e293b;
+        }
+        .action-btn:hover {
+            background: #eef2ff;
+            border-color: #2d8cff;
+            color: #2d8cff;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px 20px;
+            background: #f8fafc;
+            padding: 14px 16px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        .info-item {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #64748b;
+            min-width: 70px;
+        }
+        .info-value {
+            color: #1e293b;
+            font-weight: 500;
+        }
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .cust-tag {
+            background: #eef2ff;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: #2d8cff;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+        .status-badge.urgent { background: #ffe8e6; color: #e5452c; }
+        .status-badge.warning { background: #fff0db; color: #f97316; }
+        .status-badge.timeout { background: #ffefed; color: #c0392b; }
+
+        .unified-module {
+            background: #f8fafc;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .module-block {
+            padding: 18px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .module-block:last-child {
+            border-bottom: none;
+        }
+
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+        .block-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e40af;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .history-count {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .opinion-highlight {
+            background: #eef2ff;
+            border-left: 4px solid #2d8cff;
+            padding: 14px 16px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e40af;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            line-height: 1.4;
+        }
+        .opinion-highlight i {
+            font-size: 16px;
+            margin-right: 6px;
+        }
+        .opinion-highlight strong {
+            font-size: 16px;
+            color: #2d8cff;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+        .history-summary-text {
+            background: #ffffff;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            font-size: 13px;
+            color: #1e293b;
+        }
+
+        .voyage-text {
+            font-size: 13px;
+            color: #1e293b;
+            line-height: 1.5;
+            background: #ffffff;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* SOP步骤卡片 */
+        .sop-step-card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .global-guide {
+            background: #eef2ff;
+            padding: 12px 18px;
+            margin: 16px 20px 12px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #1e40af;
+            border: 1px solid #c7d9f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .auto-exec-notice {
+            background: #dbeafe;
+            padding: 10px 16px;
+            margin: 0 20px 16px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #1e40af;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #bfdbfe;
+        }
+        .step-header {
+            background: #f8fafc;
+            padding: 14px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .step-num-badge {
+            width: 30px;
+            height: 30px;
+            background: #2d8cff;
+            color: white;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .step-title {
+            font-weight: 700;
+            font-size: 17px;
+            color: #1e293b;
+        }
+        .step-guide {
+            background: #fff9ef;
+            padding: 10px 16px;
+            margin: 12px 20px 0 20px;
+            border-radius: 16px;
+            font-size: 13px;
+            color: #b85c00;
+            border-left: 4px solid #f97316;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-body {
+            padding: 20px;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .input-field {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            font-size: 13px;
+        }
+        .call-action-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .btn-call {
+            background: #2d8cff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+        .btn-call:hover {
+            background: #1a6fd9;
+        }
+        .step-actions {
+            display: flex;
+            justify-content: flex-end;
+            padding: 0 20px 20px 20px;
+        }
+        .btn-exec {
+            background: #2d8cff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-exec:hover {
+            background: #1a6fd9;
+        }
+        .toast-mock {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 13px;
+            z-index: 2100;
+            animation: fadeUp 0.2s ease;
+            pointer-events: none;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(10px);}
+            to { opacity: 1; transform: translateX(-50%) translateY(0);}
+        }
+        .empty-state {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 18px;
+            color: #64748b;
+        }
+    </style>
+    <link rel="stylesheet" href="./工单处理台 · 蓝色主题 _ 保险退保SOP_files/all.min.css">
+</head>
+<body>
+<div class="workstation">
+    <div class="vertical-tabs">
+        <div class="tabs-header">
+            <h3><i class="fas fa-ticket-alt"></i> 工单处理台</h3>
+        </div>
+        <div class="tabs-list" id="tabsList">
+                <div class="tab-item active" data-ticket-id="65578">
+                    
+                    <div class="tab-title">
+                        <span>工单 65578</span>
+                        <i class="fas fa-chevron-right" style="font-size:11px; color:#2d8cff;"></i>
+                    </div>
+                    <div class="tab-badges"><span class="badge-sm urgent">紧急</span><span class="badge-sm timeout"><i class="fas fa-bell"></i> 4次</span></div>
+                    <div class="tab-footer">
+                        <span><i class="fas fa-pen-alt"></i> 退保</span>
+                    </div>
+                </div>
+            
+                <div class="tab-item " data-ticket-id="65579">
+                    <span class="unread-dot"></span>
+                    <div class="tab-title">
+                        <span>工单 65579</span>
+                        <i class="fas fa-chevron-right" style="font-size:11px; color:#2d8cff;"></i>
+                    </div>
+                    <div class="tab-badges"><span class="badge-sm normal">普通</span><span class="badge-sm timeout"><i class="fas fa-hourglass-end"></i> 超时</span></div>
+                    <div class="tab-footer">
+                        <span><i class="fas fa-pen-alt"></i> 退保</span>
+                    </div>
+                </div>
+            
+                <div class="tab-item " data-ticket-id="65580">
+                    <span class="unread-dot"></span>
+                    <div class="tab-title">
+                        <span>工单 65580</span>
+                        <i class="fas fa-chevron-right" style="font-size:11px; color:#2d8cff;"></i>
+                    </div>
+                    <div class="tab-badges"><span class="badge-sm warning">投诉</span><span class="badge-sm timeout"><i class="fas fa-bell"></i> 2次</span><span class="badge-sm timeout"><i class="fas fa-hourglass-end"></i> 超时</span></div>
+                    <div class="tab-footer">
+                        <span><i class="fas fa-pen-alt"></i> 退保</span>
+                    </div>
+                </div>
+            
+                <div class="tab-item " data-ticket-id="65581">
+                    <span class="unread-dot"></span>
+                    <div class="tab-title">
+                        <span>工单 65581</span>
+                        <i class="fas fa-chevron-right" style="font-size:11px; color:#2d8cff;"></i>
+                    </div>
+                    <div class="tab-badges"><span class="badge-sm normal">普通</span><span class="badge-sm finished"><i class="fas fa-check"></i> 已一访</span></div>
+                    <div class="tab-footer">
+                        <span><i class="fas fa-pen-alt"></i> 退保</span>
+                    </div>
+                </div>
+            
+                <div class="tab-item " data-ticket-id="65582">
+                    <span class="unread-dot"></span>
+                    <div class="tab-title">
+                        <span>工单 65582</span>
+                        <i class="fas fa-chevron-right" style="font-size:11px; color:#2d8cff;"></i>
+                    </div>
+                    <div class="tab-badges"><span class="badge-sm urgent">紧急</span><span class="badge-sm timeout"><i class="fas fa-bell"></i> 4次</span></div>
+                    <div class="tab-footer">
+                        <span><i class="fas fa-pen-alt"></i> 退保</span>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div class="content-panel" id="contentPanel">
+            <div class="card-content">
+                
+            <div class="action-bar">
+                <button class="action-btn" data-action="remark"><i class="fas fa-pen-alt"></i> 备注</button>
+                <button class="action-btn" data-action="sms"><i class="fas fa-envelope"></i> 发短信</button>
+                <button class="action-btn" data-action="sign"><i class="fas fa-file-signature"></i> 在线签署</button>
+                <button class="action-btn" data-action="complaint"><i class="fas fa-arrow-up"></i> 升级投诉</button>
+            </div>
+        
+                
+            <div class="info-grid">
+                <div class="info-item"><span class="info-label">工单编号：</span><span class="info-value">65578</span></div>
+                <div class="info-item"><span class="info-label">关联工单：</span><span class="info-value">20240423001</span></div>
+                <div class="info-item"><span class="info-label">保单编号：</span><span class="info-value">IH1100416194546078</span></div>
+                <div class="info-item"><span class="info-label">紧急程度：</span><span class="info-value"><span class="status-badge urgent"><i class="fas fa-bolt"></i> 紧急</span></span></div>
+                <div class="info-item"><span class="info-label">催办次数：</span><span class="info-value">催办4次</span></div>
+                <div class="info-item"><span class="info-label">超时时长：</span><span class="info-value">未超时</span></div>
+                <div class="info-item"><span class="info-label">客户信息：</span><span class="info-value">梁小红 (MGM2312)</span></div>
+                <div class="info-item"><span class="info-label">客户标签：</span><div class="tag-group"><span class="cust-tag">不挽留</span><span class="cust-tag">健康险 VIP</span></div></div>
+            </div>
+        
+                <div class="unified-module">
+                    
+            <div class="module-block">
+                <div class="block-header">
+                    <div class="block-title"><i class="fas fa-history"></i> 工单操作记录</div>
+                    <span class="history-count">共 5 条</span>
+                </div>
+                
+            <div class="opinion-highlight">
+                <i class="fas fa-comment-dots"></i>
+                <strong>最新操作人意见</strong> · 张敏（健康险满期退保工单组）<br>
+                经初步核实，销售环节存在误导嫌疑，建议按有损退保方案处理，退保金额需与客户协商。
+            </div>
+        
+                <div class="history-summary-text">
+                    <strong>总结</strong><br>
+                    · 客户情绪：客户情绪激动<br>
+                    · 核心诉求：客户首次进线，情绪激动，要求全额退保<br>
+                    · 转办原因：转办至质检组核查销售录音；转办至健康险满期退保工单组进一步处理
+                </div>
+            </div>
+        
+                    
+            <div class="module-block">
+                <div class="block-title"><i class="fas fa-chart-line"></i> 航海图查询信息</div>
+                <div class="voyage-text">客户风险等级C3，既往理赔0次，保单年度内无异常行为；核保结论：非标准体，但无欺诈风险。建议优先采用有损退保方案。</div>
+            </div>
+        
+                </div>
+                <div id="sop-dynamic-65578" class="sop-mount-point">
+                <div class="sop-step-card">
+                    <div class="global-guide"><i class="fas fa-bullhorn"></i> 请按以下SOP逐步完成工单处理</div>
+                    
+                <div class="auto-exec-notice">
+                    <i class="fas fa-robot"></i> ✅ 系统已自动完成前3步（外呼沟通、方案给出、金额确认），请外呼客户最终确认退保金额。
+                </div>
+            
+                    <div class="step-header">
+                        <div class="step-num-badge">4</div>
+                        <div class="step-title">外呼确认金额</div>
+                        <div style="margin-left: auto; font-size:13px; color:#64748b;">第 4/4 步</div>
+                    </div>
+                    <div class="step-guide"><i class="fas fa-comment-dots"></i> 外呼客户，最终确认退保金额，提交完成流程。</div>
+                    
+                <div class="step-body">
+                    <div class="call-action-row">
+                        <button class="btn-call" id="callCustomerBtn"><i class="fas fa-phone-alt"></i> 外呼客户</button>
+                        <span style="font-size:12px; color:#64748b;">点击外呼后，与客户确认退保金额</span>
+                    </div>
+                    <div class="input-group">
+                        <label style="font-size:13px; font-weight:500;">外呼确认退保金额（单位：元）</label>
+                        <input type="number" id="finalAmount" class="input-field" placeholder="请输入与客户最终确认的退保金额" step="0.01" value="2">
+                    </div>
+                </div>
+            
+                    <div class="step-actions">
+                        <button class="btn-exec" id="sop-confirm-btn">确认提交</button>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+</div>
+
+<script>
+    // ===================== 工单数据 =====================
+    const ticketsData = [
+        {
+            id: "65578",
+            level: "紧急",
+            reminderCount: 4,
+            isTimeout: false,
+            isFirstVisit: false,
+            complaint: false,
+            extraTag: "催办4次",
+            policyNo: "IH1100416194546078",
+            surrenderAmount: "¥8,560.00",
+            summary: "客户来电强烈要求办理退保，声称投保时业务员未明确告知犹豫期及现金价值规则，目前急需用钱。",
+            customerName: "梁小红",
+            customerId: "MGM2312",
+            idCard: "360********2625",
+            relatedTicket: "20240423001",
+            policyId: "IH1100634732511007",
+            refundAmount: "2.00",
+            customerTags: ["不挽留", "健康险 VIP"],
+            historyRecords: [
+                { time: "2026-04-25 09:23", operator: "客服张敏", action: "客户首次进线，情绪激动，要求全额退保", type: "情绪" },
+                { time: "2026-04-25 10:30", operator: "客服张敏", action: "转办至质检组核查销售录音", type: "转办" },
+                { time: "2026-04-25 14:10", operator: "质检李敏", action: "调取双录录音，发现销售话术存在模糊表述", type: "分析" },
+                { time: "2026-04-26 10:05", operator: "工单处理员王强", action: "尝试联系客户未果，发送短信告知处理进度", type: "沟通" },
+                { time: "2026-04-26 15:20", operator: "王强", action: "转办至健康险满期退保工单组进一步处理", type: "转办" }
+            ],
+            latestOpinion: "经初步核实，销售环节存在误导嫌疑，建议按有损退保方案处理，退保金额需与客户协商。",
+            latestOpinionOperator: "张敏",
+            latestOpinionDept: "健康险满期退保工单组",
+            voyageData: "客户风险等级C3，既往理赔0次，保单年度内无异常行为；核保结论：非标准体，但无欺诈风险。建议优先采用有损退保方案。",
+            isRead: true
+        },
+        {
+            id: "65579",
+            level: "普通",
+            reminderCount: 0,
+            isTimeout: true,
+            timeoutDuration: "40m",
+            isFirstVisit: false,
+            complaint: false,
+            extraTag: "超时40m",
+            policyNo: "PA2024032100001",
+            surrenderAmount: "¥3,250.00",
+            summary: "客户在线申请退保，因线上流程无法选择“全额退保”选项而滞留，多次催促。",
+            customerName: "梁小红",
+            customerId: "MGM2312",
+            idCard: "360********2625",
+            relatedTicket: "20240423002",
+            policyId: "PA2024032100001",
+            refundAmount: "3.25",
+            customerTags: ["不挽留", "健康险 VIP"],
+            historyRecords: [
+                { time: "2026-04-26 16:20", operator: "客服李洋", action: "客户反馈线上退保无全额选项，情绪平稳", type: "情绪" },
+                { time: "2026-04-26 17:00", operator: "客服李洋", action: "转办至技术组排查线上流程问题", type: "转办" },
+                { time: "2026-04-27 09:00", operator: "系统", action: "工单超时自动标红，升级处理", type: "系统" }
+            ],
+            latestOpinion: "建议引导客户至官方APP完成操作，如急需可人工办理有损退保，损失约200元。",
+            latestOpinionOperator: "李洋",
+            latestOpinionDept: "健康险满期退保工单组",
+            voyageData: "客户历史沟通记录良好，无投诉倾向，建议优先引导数字渠道。",
+            isRead: false
+        },
+        {
+            id: "65580",
+            level: "投诉",
+            reminderCount: 2,
+            isTimeout: true,
+            timeoutDuration: "1h20m",
+            isFirstVisit: false,
+            complaint: false,
+            extraTag: "投诉、超时",
+            policyNo: "PO2025041300223",
+            surrenderAmount: "¥12,800.00",
+            summary: "客户投诉销售误导，要求监管部门介入，情绪非常激动。",
+            customerName: "梁小红",
+            customerId: "MGM2312",
+            idCard: "360********2625",
+            relatedTicket: "20240423003",
+            policyId: "PO2025041300223",
+            refundAmount: "12800",
+            customerTags: ["不挽留", "健康险 VIP"],
+            historyRecords: [
+                { time: "2026-04-26 08:30", operator: "客服赵敏", action: "客户投诉误导，要求全额退保并赔偿，情绪激动", type: "情绪" },
+                { time: "2026-04-26 10:00", operator: "客服赵敏", action: "转办至投诉专员刘强跟进", type: "转办" },
+                { time: "2026-04-26 14:00", operator: "投诉专员刘强", action: "调取通话录音，发现销售过程中存在不当承诺", type: "分析" }
+            ],
+            latestOpinion: "投诉成立，建议升级至高级客诉组，特批部分补偿。",
+            latestOpinionOperator: "刘强",
+            latestOpinionDept: "健康险满期退保工单组",
+            voyageData: "客户投诉等级高，需24小时内给出解决方案，避免监管升级。",
+            isRead: false
+        },
+        {
+            id: "65581",
+            level: "普通",
+            reminderCount: 0,
+            isTimeout: false,
+            isFirstVisit: true,
+            extraTag: "已一访",
+            policyNo: "ZATK202502001",
+            surrenderAmount: "¥5,230.00",
+            summary: "客户首次回访中表示对保单现金价值不理解，希望退保。客服已解释但客户仍有疑虑，现需二次跟进。",
+            customerName: "梁小红",
+            customerId: "MGM2312",
+            idCard: "360********2625",
+            relatedTicket: "20240423004",
+            policyId: "ZATK202502001",
+            refundAmount: "5.23",
+            customerTags: ["不挽留", "健康险 VIP"],
+            historyRecords: [
+                { time: "2026-04-27 10:00", operator: "客服王芳", action: "客户回访，对现金价值不满意，情绪平稳", type: "情绪" }
+            ],
+            latestOpinion: "建议再次解释退保损失，并提供部分解约方案。",
+            latestOpinionOperator: "王芳",
+            latestOpinionDept: "健康险满期退保工单组",
+            voyageData: "客户历史沟通较少，无异常，建议耐心解释。",
+            isRead: false
+        },
+        {
+            id: "65582",
+            level: "紧急",
+            reminderCount: 4,
+            isTimeout: false,
+            isFirstVisit: false,
+            complaint: false,
+            extraTag: "紧急、催办4次",
+            policyNo: "IH2311089999",
+            surrenderAmount: "¥21,500.00",
+            summary: "客户因疾病急需用钱，要求全额退保，涉及保单已缴费3年。客户称曾通过电销渠道购买，承诺“随时可取全额”",
+            customerName: "梁小红",
+            customerId: "MGM2312",
+            idCard: "360********2625",
+            relatedTicket: "20240423005",
+            policyId: "IH2311089999",
+            refundAmount: "21500",
+            customerTags: ["不挽留", "健康险 VIP"],
+            historyRecords: [
+                { time: "2026-04-27 14:00", operator: "客服赵刚", action: "客户情绪激动，要求立即退全款", type: "情绪" },
+                { time: "2026-04-27 15:30", operator: "赵刚", action: "转办至高级客诉组", type: "转办" }
+            ],
+            latestOpinion: "需紧急处理，建议启动绿色通道，按所缴保费80%特批退保。",
+            latestOpinionOperator: "赵刚",
+            latestOpinionDept: "健康险满期退保工单组",
+            voyageData: "客户风险等级较高，建议优先安抚，避免舆情。",
+            isRead: false
+        }
+    ];
+
+    // ========== 辅助函数 ==========
+    function getStatusBadges(ticket) {
+        let badges = [];
+        if (ticket.level === '紧急') badges.push({ text: '紧急', class: 'urgent', icon: 'fa-bolt' });
+        else if (ticket.level === '投诉') badges.push({ text: '投诉', class: 'warning', icon: 'fa-face-frown' });
+        else if (ticket.level === '普通') badges.push({ text: '普通', class: 'normal', icon: 'fa-clock' });
+        if (ticket.reminderCount > 0) badges.push({ text: `催办${ticket.reminderCount}次`, class: 'timeout', icon: 'fa-bell' });
+        if (ticket.isTimeout) badges.push({ text: `超时${ticket.timeoutDuration || ''}`, class: 'timeout', icon: 'fa-hourglass-half' });
+        if (ticket.isFirstVisit) badges.push({ text: '已一访', class: 'finished', icon: 'fa-check-circle' });
+        return badges;
+    }
+
+    function renderTicketInfoCard(ticket) {
+        const badges = getStatusBadges(ticket);
+        const levelBadge = badges.find(b => b.text === '紧急' || b.text === '投诉' || b.text === '普通');
+        const reminderBadge = badges.find(b => b.text.includes('催办'));
+        const custTagHtml = ticket.customerTags.map(tg => `<span class="cust-tag">${tg}</span>`).join('');
+        return `
+            <div class="info-grid">
+                <div class="info-item"><span class="info-label">工单编号：</span><span class="info-value">${ticket.id}</span></div>
+                <div class="info-item"><span class="info-label">关联工单：</span><span class="info-value">${ticket.relatedTicket}</span></div>
+                <div class="info-item"><span class="info-label">保单编号：</span><span class="info-value">${ticket.policyNo}</span></div>
+                <div class="info-item"><span class="info-label">紧急程度：</span><span class="info-value"><span class="status-badge ${levelBadge?.class || 'normal'}"><i class="fas ${levelBadge?.icon || 'fa-clock'}"></i> ${levelBadge?.text || '普通'}</span></span></div>
+                <div class="info-item"><span class="info-label">催办次数：</span><span class="info-value">${reminderBadge ? reminderBadge.text : '0次'}</span></div>
+                <div class="info-item"><span class="info-label">超时时长：</span><span class="info-value">${ticket.isTimeout ? (ticket.timeoutDuration || '超时') : '未超时'}</span></div>
+                <div class="info-item"><span class="info-label">客户信息：</span><span class="info-value">${ticket.customerName} (${ticket.customerId})</span></div>
+                <div class="info-item"><span class="info-label">客户标签：</span><div class="tag-group">${custTagHtml}</div></div>
+            </div>
+        `;
+    }
+
+    function summarizeHistory(records) {
+        let emotions = [], demands = [], transferReasons = [];
+        for (let r of records) {
+            const text = r.action;
+            if (r.type === '情绪' || text.includes('情绪') || text.includes('激动') || text.includes('平稳')) {
+                if (text.includes('激动')) emotions.push('客户情绪激动');
+                else if (text.includes('平稳')) emotions.push('客户情绪平稳');
+                else emotions.push('客户有情绪表达');
+            }
+            if (text.includes('要求') || text.includes('诉求') || text.includes('希望')) {
+                demands.push(text);
+            }
+            if (r.type === '转办' || text.includes('转办')) {
+                transferReasons.push(text);
+            }
+        }
+        let emotionText = emotions.length ? [...new Set(emotions)].join('；') : '无明显情绪波动';
+        let demandText = demands.length ? demands.slice(0,2).join('；') : '未明确具体诉求';
+        let transferText = transferReasons.length ? transferReasons.slice(0,2).join('；') : '无转办记录';
+        return { emotionText, demandText, transferText };
+    }
+
+    function renderHistoryModule(ticket) {
+        const total = ticket.historyRecords.length;
+        const summary = summarizeHistory(ticket.historyRecords);
+        const opinionHtml = `
+            <div class="opinion-highlight">
+                <i class="fas fa-comment-dots"></i>
+                <strong>最新操作人意见</strong> · ${ticket.latestOpinionOperator}（${ticket.latestOpinionDept}）<br>
+                ${ticket.latestOpinion}
+            </div>
+        `;
+        return `
+            <div class="module-block">
+                <div class="block-header">
+                    <div class="block-title"><i class="fas fa-history"></i> 工单操作记录</div>
+                    <span class="history-count">共 ${total} 条</span>
+                </div>
+                ${opinionHtml}
+                <div class="history-summary-text">
+                    <strong>总结</strong><br>
+                    · 客户情绪：${summary.emotionText}<br>
+                    · 核心诉求：${summary.demandText}<br>
+                    · 转办原因：${summary.transferText}
+                </div>
+            </div>
+        `;
+    }
+
+    function renderVoyageModule(ticket) {
+        return `
+            <div class="module-block">
+                <div class="block-title"><i class="fas fa-chart-line"></i> 航海图查询信息</div>
+                <div class="voyage-text">${ticket.voyageData}</div>
+            </div>
+        `;
+    }
+
+    function renderActionBar() {
+        return `
+            <div class="action-bar">
+                <button class="action-btn" data-action="remark"><i class="fas fa-pen-alt"></i> 备注</button>
+                <button class="action-btn" data-action="sms"><i class="fas fa-envelope"></i> 发短信</button>
+                <button class="action-btn" data-action="sign"><i class="fas fa-file-signature"></i> 在线签署</button>
+                <button class="action-btn" data-action="complaint"><i class="fas fa-arrow-up"></i> 升级投诉</button>
+            </div>
+        `;
+    }
+
+    // ========== SOP 第四步：外呼确认金额（添加外呼按钮） ==========
+    const SOP_STEPS = [
+        { id: 'call', name: '外呼沟通', guide: '联系客户，告知工单进展，核实退保意愿及诉求，记录关键信息。' },
+        { id: 'solution', name: '给出方案', guide: '根据客户情况，提出有损退保方案（如现金价值+安抚补偿），并解释利弊。' },
+        { id: 'confirm', name: '确认金额', guide: '与客户明确最终退保金额（含损失部分），并确认是否接受。' },
+        { id: 'finalConfirm', name: '外呼确认金额', guide: '外呼客户，最终确认退保金额，提交完成流程。' }
+    ];
+
+    class SopStepper {
+        constructor(ticket, containerElement, onComplete) {
+            this.ticket = ticket;
+            this.container = containerElement;
+            this.onComplete = onComplete;
+            this.currentStep = 3; // 直接进入第四步
+            // 自动填充前三步模拟数据
+            this.stepData = {
+                callNotes: '系统自动外呼：已确认客户退保意愿，情绪激动，要求全额退保。',
+                solutionChoice: '有损退保',
+                agreedAmount: parseFloat(ticket.refundAmount) || 0,
+                amountAccepted: true,
+                finalConfirmedAmount: ''
+            };
+            this.renderStep();
+        }
+
+        getStepContent() {
+            return `
+                <div class="step-body">
+                    <div class="call-action-row">
+                        <button class="btn-call" id="callCustomerBtn"><i class="fas fa-phone-alt"></i> 外呼客户</button>
+                        <span style="font-size:12px; color:#64748b;">点击外呼后，与客户确认退保金额</span>
+                    </div>
+                    <div class="input-group">
+                        <label style="font-size:13px; font-weight:500;">外呼确认退保金额（单位：元）</label>
+                        <input type="number" id="finalAmount" class="input-field" placeholder="请输入与客户最终确认的退保金额" step="0.01" value="${this.stepData.agreedAmount}">
+                    </div>
+                </div>
+            `;
+        }
+
+        collectCurrentData() {
+            const amountInput = document.getElementById('finalAmount');
+            this.stepData.finalConfirmedAmount = amountInput ? parseFloat(amountInput.value) : this.stepData.agreedAmount;
+        }
+
+        validateCurrentStep() {
+            if (!this.stepData.finalConfirmedAmount || isNaN(this.stepData.finalConfirmedAmount) || this.stepData.finalConfirmedAmount <= 0) {
+                return "请填写有效的外呼确认退保金额";
+            }
+            return null;
+        }
+
+        finishSop() {
+            const { solutionChoice, finalConfirmedAmount } = this.stepData;
+            let finalMsg = `✅ SOP完成：方案：${solutionChoice}，最终确认退保金额：${finalConfirmedAmount}元。`;
+            showToast(finalMsg, false);
+            if (this.onComplete) this.onComplete();
+        }
+
+        bindEvents() {
+            // 绑定外呼按钮
+            const callBtn = this.container.querySelector(`#callCustomerBtn`);
+            if (callBtn) {
+                callBtn.addEventListener('click', () => {
+                    showToast("📞 正在呼叫客户... 请与客户确认退保金额后填写。", false);
+                });
+            }
+            // 绑定提交按钮
+            const confirmBtn = this.container.querySelector(`#sop-confirm-btn`);
+            if (confirmBtn) {
+                const newBtn = confirmBtn.cloneNode(true);
+                confirmBtn.parentNode.replaceChild(newBtn, confirmBtn);
+                newBtn.addEventListener('click', () => {
+                    this.collectCurrentData();
+                    const error = this.validateCurrentStep();
+                    if (error) {
+                        showToast(error, true);
+                        return;
+                    }
+                    this.finishSop();
+                });
+            }
+        }
+
+        renderStep() {
+            const step = SOP_STEPS[this.currentStep];
+            const autoNoticeHtml = `
+                <div class="auto-exec-notice">
+                    <i class="fas fa-robot"></i> ✅ 系统已自动完成前3步（外呼沟通、方案给出、金额确认），请外呼客户最终确认退保金额。
+                </div>
+            `;
+            const globalGuideHtml = `<div class="global-guide"><i class="fas fa-bullhorn"></i> 请按以下SOP逐步完成工单处理</div>`;
+            const stepGuideHtml = `<div class="step-guide"><i class="fas fa-comment-dots"></i> ${step.guide}</div>`;
+            const html = `
+                <div class="sop-step-card">
+                    ${globalGuideHtml}
+                    ${autoNoticeHtml}
+                    <div class="step-header">
+                        <div class="step-num-badge">4</div>
+                        <div class="step-title">${step.name}</div>
+                        <div style="margin-left: auto; font-size:13px; color:#64748b;">第 4/4 步</div>
+                    </div>
+                    ${stepGuideHtml}
+                    ${this.getStepContent()}
+                    <div class="step-actions">
+                        <button class="btn-exec" id="sop-confirm-btn">确认提交</button>
+                    </div>
+                </div>
+            `;
+            this.container.innerHTML = html;
+            this.bindEvents();
+        }
+    }
+
+    let currentStepper = null;
+    function showToast(msg, isWarning = false) {
+        const existing = document.querySelector('.toast-mock');
+        if (existing) existing.remove();
+        const toast = document.createElement('div');
+        toast.className = 'toast-mock';
+        toast.innerHTML = `<i class="fas ${isWarning ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3500);
+    }
+
+    function bindActionButtons(container) {
+        if (!container) return;
+        container.querySelectorAll('.action-btn').forEach(btn => {
+            btn.removeEventListener('click', actionHandler);
+            btn.addEventListener('click', actionHandler);
+        });
+        function actionHandler(e) {
+            const action = e.currentTarget.getAttribute('data-action');
+            if (action === 'remark') showToast("📝 备注功能：可添加内部备注，待实现", false);
+            else if (action === 'sms') showToast("📱 发短信：将发送进度通知至客户手机", false);
+            else if (action === 'sign') showToast("✍️ 在线签署：客户可通过链接签署退保协议", false);
+            else if (action === 'complaint') showToast("⚠️ 已升级投诉，工单转至高级处理组", true);
+        }
+    }
+
+    function renderTicketDetail(ticket, containerId) {
+        const actionBarHtml = renderActionBar();
+        const infoHtml = renderTicketInfoCard(ticket);
+        const historyHtml = renderHistoryModule(ticket);
+        const voyageHtml = renderVoyageModule(ticket);
+        const sopContainerId = `sop-dynamic-${ticket.id}`;
+        const html = `
+            <div class="card-content">
+                ${actionBarHtml}
+                ${infoHtml}
+                <div class="unified-module">
+                    ${historyHtml}
+                    ${voyageHtml}
+                </div>
+                <div id="${sopContainerId}" class="sop-mount-point"></div>
+            </div>
+        `;
+        const panel = document.getElementById(containerId);
+        if (panel) {
+            panel.innerHTML = html;
+            bindActionButtons(panel);
+            const mountPoint = document.getElementById(sopContainerId);
+            if (mountPoint) {
+                if (currentStepper) currentStepper = null;
+                currentStepper = new SopStepper(ticket, mountPoint, () => {
+                    showToast(`工单 ${ticket.id} SOP流程已完成！`, false);
+                });
+            }
+        }
+    }
+
+    function renderTabs(activeId) {
+        const container = document.getElementById('tabsList');
+        container.innerHTML = ticketsData.map(ticket => {
+            const isActive = (activeId === ticket.id);
+            let tagLine = '';
+            if (ticket.level === '紧急') tagLine += `<span class="badge-sm urgent">紧急</span>`;
+            else if (ticket.level === '投诉') tagLine += `<span class="badge-sm warning">投诉</span>`;
+            else if (ticket.level === '普通') tagLine += `<span class="badge-sm normal">普通</span>`;
+            if (ticket.reminderCount > 0) tagLine += `<span class="badge-sm timeout"><i class="fas fa-bell"></i> ${ticket.reminderCount}次</span>`;
+            if (ticket.isTimeout) tagLine += `<span class="badge-sm timeout"><i class="fas fa-hourglass-end"></i> 超时</span>`;
+            if (ticket.isFirstVisit) tagLine += `<span class="badge-sm finished"><i class="fas fa-check"></i> 已一访</span>`;
+            const redDot = ticket.isRead ? '' : `<span class="unread-dot"></span>`;
+            return `
+                <div class="tab-item ${isActive ? 'active' : ''}" data-ticket-id="${ticket.id}">
+                    ${redDot}
+                    <div class="tab-title">
+                        <span>工单 ${ticket.id}</span>
+                        <i class="fas fa-chevron-right" style="font-size:11px; color:#2d8cff;"></i>
+                    </div>
+                    <div class="tab-badges">${tagLine}</div>
+                    <div class="tab-footer">
+                        <span><i class="fas fa-pen-alt"></i> 退保</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        document.querySelectorAll('.tab-item').forEach(el => {
+            el.addEventListener('click', () => {
+                const ticketId = el.getAttribute('data-ticket-id');
+                if (ticketId) switchTicket(ticketId);
+            });
+        });
+    }
+
+    let currentTicketId = ticketsData[0].id;
+
+    function switchTicket(ticketId) {
+        const ticket = ticketsData.find(t => t.id === ticketId);
+        if (ticket && !ticket.isRead) {
+            ticket.isRead = true;
+            renderTabs(currentTicketId);
+        }
+        currentTicketId = ticketId;
+        if (ticket) {
+            renderTicketDetail(ticket, 'contentPanel');
+        }
+    }
+
+    function init() {
+        renderTabs(currentTicketId);
+        const initialTicket = ticketsData.find(t => t.id === currentTicketId);
+        if (initialTicket) renderTicketDetail(initialTicket, 'contentPanel');
+    }
+    init();
+</script>
+
+</body></html>

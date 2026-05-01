@@ -1,0 +1,1747 @@
+{
+  "version": "2.11",
+  "children": [
+    {
+      "type": "frame",
+      "id": "PgRoot",
+      "name": "Page",
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 3010,
+      "fill": "#F6F6F6",
+      "layout": "none",
+      "clip": true,
+      "children": [
+        {
+          "type": "frame",
+          "id": "aK1hdr",
+          "name": "Header",
+          "x": 48,
+          "y": 40,
+          "width": 1104,
+          "height": 90,
+          "fill": "#FFFFFF",
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 20,
+          "cornerRadius": 6,
+          "stroke": { "thickness": 1, "fill": "#E0E0E0" },
+          "children": [
+            {
+              "type": "text",
+              "id": "bT1ttl",
+              "name": "pageTitle",
+              "content": "客服工作台：SOP 流程 vs 业务规则 Skill 方案对比",
+              "fill": "#333333",
+              "fontFamily": "Inter",
+              "fontSize": 22,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "bT1sub",
+              "name": "pageSubtitle",
+              "content": "从硬编码流程图到声明式规则驱动的架构演进",
+              "fill": "#909090",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "cS2lbl",
+          "name": "sectionLabel1",
+          "content": "方案对比",
+          "fill": "#333333",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "bold",
+          "x": 48,
+          "y": 160
+        },
+        {
+          "type": "frame",
+          "id": "cCmpWrap",
+          "name": "ComparisonWrapper",
+          "x": 48,
+          "y": 195,
+          "width": 1104,
+          "height": 560,
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "dSopCard",
+              "name": "SOPCard",
+              "x": 0,
+              "y": 0,
+              "width": 536,
+              "height": 560,
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "layout": "vertical",
+              "gap": 0,
+              "padding": 0,
+              "stroke": { "thickness": 1, "fill": "#E0E0E0" },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "dSopHd",
+                  "name": "SOPHeader",
+                  "x": 0,
+                  "y": 0,
+                  "width": 536,
+                  "height": 52,
+                  "fill": "#F6F6F6",
+                  "cornerRadius": 0,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 14,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dSopHt",
+                      "name": "sopTitle",
+                      "content": "传统 SOP 流程",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dSopBody",
+                  "name": "SOPBody",
+                  "x": 0,
+                  "y": 52,
+                  "width": 536,
+                  "height": 508,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 0,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "dSopMod",
+                      "name": "sopModel",
+                      "x": 0,
+                      "y": 0,
+                      "width": 496,
+                      "height": 44,
+                      "fill": "#F6F6F6",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 10,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "dSopModT",
+                          "name": "sopModelText",
+                          "content": "建模方式：显式流程图，每条路径预定义",
+                          "fill": "#666666",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "dSopPro",
+                      "name": "sopProsLabel",
+                      "content": "✓ 优势",
+                      "fill": "#0ED398",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dSopP1",
+                      "name": "sopPro1",
+                      "content": "• 路径完全可追溯，审计合规性强",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dSopP2",
+                      "name": "sopPro2",
+                      "content": "• 客服熟悉流程图思维，接受度高",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dSopP3",
+                      "name": "sopPro3",
+                      "content": "• 适合确定性流程（验证、分类、结案）",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dSopCon",
+                      "name": "sopConsLabel",
+                      "content": "✗ 问题",
+                      "fill": "#D63A49",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dSopC1",
+                      "name": "sopCon1",
+                      "content": "• 分支 O(n!) 爆炸，配置与维护成本极高",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dSopC2",
+                      "name": "sopCon2",
+                      "content": "• 无法枚举用户表达的无限可能性",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dSopC3",
+                      "name": "sopCon3",
+                      "content": "• 协商/安抚等柔性场景依赖客服个人发挥",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dSopC4",
+                      "name": "sopCon4",
+                      "content": "• 历史无标准 → 无法梳理 → 流程图画不出来",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dSopRisk",
+                      "name": "sopRiskBox",
+                      "x": 0,
+                      "y": 0,
+                      "width": 496,
+                      "height": 44,
+                      "fill": "#FFF5F5",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 10,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "dSopRkT",
+                          "name": "sopRiskText",
+                          "content": "⚠ 核心矛盾：用流程图思维处理了本该用规则思维处理的问题",
+                          "fill": "#D63A49",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "eSkCard",
+              "name": "SkillCard",
+              "x": 568,
+              "y": 0,
+              "width": 536,
+              "height": 560,
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "layout": "vertical",
+              "gap": 0,
+              "padding": 0,
+              "stroke": { "thickness": 1, "fill": "#0ED398" },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "eSkHd",
+                  "name": "SkillHeader",
+                  "x": 0,
+                  "y": 0,
+                  "width": 536,
+                  "height": 52,
+                  "fill": "#E6FBF4",
+                  "cornerRadius": 0,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 14,
+                  "alignItems": "center",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "eSkHt",
+                      "name": "skillTitle",
+                      "content": "业务规则 Skill + 对话驱动",
+                      "fill": "#0ED398",
+                      "fontFamily": "Inter",
+                      "fontSize": 16,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eSkBody",
+                  "name": "SkillBody",
+                  "x": 0,
+                  "y": 52,
+                  "width": 536,
+                  "height": 508,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 0,
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "eSkMod",
+                      "name": "skillModel",
+                      "x": 0,
+                      "y": 0,
+                      "width": 496,
+                      "height": 44,
+                      "fill": "#E6FBF4",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 10,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eSkModT",
+                          "name": "skillModelText",
+                          "content": "建模方式：声明式规则 + AI 推理，路径运行时生成",
+                          "fill": "#0ED398",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "eSkPro",
+                      "name": "skillProsLabel",
+                      "content": "✓ 优势",
+                      "fill": "#0ED398",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eSkP1",
+                      "name": "skillPro1",
+                      "content": "• 规则是声明式的，不因路径增多而膨胀",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eSkP2",
+                      "name": "skillPro2",
+                      "content": "• AI 理解自然语言，泛化覆盖不确定性场景",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eSkP3",
+                      "name": "skillPro3",
+                      "content": "• 上线门槛低，核心规则先行，逐步补全",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eSkCon",
+                      "name": "skillConsLabel",
+                      "content": "⚠ 挑战",
+                      "fill": "#FF5E13",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eSkC1",
+                      "name": "skillCon1",
+                      "content": "• 需额外设计规则触发日志以保障审计",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eSkC2",
+                      "name": "skillCon2",
+                      "content": "• 客服信任度需培养，初期建议设为辅助模式",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eSkC3",
+                      "name": "skillCon3",
+                      "content": "• 规则冲突需优先级机制与检测告警",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "eSkKey",
+                      "name": "skillKeyBox",
+                      "x": 0,
+                      "y": 0,
+                      "width": 496,
+                      "height": 44,
+                      "fill": "#E6FBF4",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 10,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eSkKyT",
+                          "name": "skillKeyText",
+                          "content": "💡 核心理念：规则定义边界（what），AI 在边界内自由发挥（how）",
+                          "fill": "#0ED398",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "fS3lbl",
+          "name": "sectionLabel2",
+          "content": "推荐方案：三层混合架构",
+          "fill": "#333333",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "bold",
+          "x": 48,
+          "y": 780
+        },
+        {
+          "type": "frame",
+          "id": "fLayWrap",
+          "name": "LayersWrapper",
+          "x": 48,
+          "y": 815,
+          "width": 1104,
+          "height": 420,
+          "fill": "#FFFFFF",
+          "cornerRadius": 6,
+          "layout": "vertical",
+          "gap": 0,
+          "padding": 0,
+          "stroke": { "thickness": 1, "fill": "#E0E0E0" },
+          "children": [
+            {
+              "type": "frame",
+              "id": "fL3top",
+              "name": "Layer3",
+              "x": 0,
+              "y": 0,
+              "width": 1104,
+              "height": 140,
+              "fill": "#FFF0EA",
+              "cornerRadius": 0,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "fL3tag",
+                  "name": "layer3Tag",
+                  "content": "Layer 3 · 闭环迭代层",
+                  "fill": "#FF5E13",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "fL3ttl",
+                  "name": "layer3Title",
+                  "content": "对话数据反哺 — 逐步完善规则库",
+                  "fill": "#333333",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "fL3d1",
+                  "name": "layer3Desc1",
+                  "content": "收集真实对话 → AI 自动识别未覆盖场景 → 人工审核 → 新增/修改规则 → 立即生效",
+                  "fill": "#666666",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "fL3d2",
+                  "name": "layer3Desc2",
+                  "content": "目标：规则覆盖率从初始 ~60% 逐步提升到 ~90%",
+                  "fill": "#909090",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fL2mid",
+              "name": "Layer2",
+              "x": 0,
+              "y": 140,
+              "width": 1104,
+              "height": 140,
+              "fill": "#E6FBF4",
+              "cornerRadius": 0,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "fL2tag",
+                  "name": "layer2Tag",
+                  "content": "Layer 2 · 核心规则层",
+                  "fill": "#0ED398",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "fL2ttl",
+                  "name": "layer2Title",
+                  "content": "业务规则 Skill — 声明式规则约束，AI 动态生成路径",
+                  "fill": "#333333",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "fL2d1",
+                  "name": "layer2Desc1",
+                  "content": "规则格式：when <条件> → can <动作> → must <约束>",
+                  "fill": "#666666",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "fL2d2",
+                  "name": "layer2Desc2",
+                  "content": "协商 / 安抚 / 答疑 / 引导等柔性场景全部在此层处理",
+                  "fill": "#909090",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fL1bot",
+              "name": "Layer1",
+              "x": 0,
+              "y": 280,
+              "width": 1104,
+              "height": 140,
+              "fill": "#F6F6F6",
+              "cornerRadius": 0,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 20,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "fL1tag",
+                  "name": "layer1Tag",
+                  "content": "Layer 1 · 骨架流程层",
+                  "fill": "#909090",
+                  "fontFamily": "Inter",
+                  "fontSize": 10,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "fL1ttl",
+                  "name": "layer1Title",
+                  "content": "简化 SOP — 只保留必须走的硬节点",
+                  "fill": "#333333",
+                  "fontFamily": "Inter",
+                  "fontSize": 16,
+                  "fontWeight": "bold"
+                },
+                {
+                  "type": "text",
+                  "id": "fL1d1",
+                  "name": "layer1Desc1",
+                  "content": "进线 → 身份验证 → 问题分类 → [Skill 区域] → 结案 / 升级",
+                  "fill": "#666666",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "fL1d2",
+                  "name": "layer1Desc2",
+                  "content": "分支控制在 3-5 个以内，不再处理用户可能说什么",
+                  "fill": "#909090",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "gS4lbl",
+          "name": "sectionLabel3",
+          "content": "案例演示：Skill 动态辅助交互",
+          "fill": "#333333",
+          "fontFamily": "Inter",
+          "fontSize": 16,
+          "fontWeight": "bold",
+          "x": 48,
+          "y": 1280
+        },
+        {
+          "type": "text",
+          "id": "gS4sub",
+          "name": "caseSubtitle",
+          "content": "场景：用户来电协商退保 — 展示 Skill 规则如何在对话中实时触发与约束",
+          "fill": "#666666",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "x": 48,
+          "y": 1310
+        },
+        {
+          "type": "frame",
+          "id": "gCaseWrap",
+          "name": "CaseWrapper",
+          "x": 48,
+          "y": 1350,
+          "width": 1104,
+          "height": 1500,
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "hChatPanel",
+              "name": "ChatPanel",
+              "x": 0,
+              "y": 0,
+              "width": 700,
+              "height": 1500,
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "layout": "vertical",
+              "gap": 0,
+              "padding": 0,
+              "stroke": { "thickness": 1, "fill": "#E0E0E0" },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "hChatHd",
+                  "name": "ChatHeader",
+                  "x": 0,
+                  "y": 0,
+                  "width": 700,
+                  "height": 48,
+                  "fill": "#F6F6F6",
+                  "cornerRadius": 0,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 14,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "hChatHt",
+                      "name": "chatHeaderTitle",
+                      "content": "对话窗口 · 用户张先生 — 保单 P20250429001",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "hChatBody",
+                  "name": "ChatBody",
+                  "x": 0,
+                  "y": 48,
+                  "width": 700,
+                  "height": 1452,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 0,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "m1sys",
+                      "name": "msg1System",
+                      "x": 0,
+                      "y": 0,
+                      "width": 660,
+                      "height": 36,
+                      "fill": "#F6F6F6",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 8,
+                      "alignItems": "center",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m1st",
+                          "name": "msg1SystemText",
+                          "content": "系统：用户已通过身份验证，保单状态「生效中」，已交 3 期",
+                          "fill": "#909090",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m2user",
+                      "name": "msg2User",
+                      "x": 0,
+                      "y": 0,
+                      "width": 660,
+                      "height": 70,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 6,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m2ut",
+                          "name": "msg2UserTag",
+                          "content": "👤 用户",
+                          "fill": "#333333",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m2ub",
+                          "name": "msg2UserBubble",
+                          "x": 0,
+                          "y": 0,
+                          "width": 480,
+                          "height": 44,
+                          "fill": "#F6F6F6",
+                          "cornerRadius": 6,
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "m2ubt",
+                              "name": "msg2UserText",
+                              "content": "我不想交了，这个保险没什么用，我要退保",
+                              "fill": "#333333",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m3ai",
+                      "name": "msg3AI",
+                      "x": 0,
+                      "y": 0,
+                      "width": 660,
+                      "height": 130,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 6,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m3at",
+                          "name": "msg3AITag",
+                          "content": "🤖 Skill 辅助建议",
+                          "fill": "#0ED398",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m3ab",
+                          "name": "msg3AIBubble",
+                          "x": 0,
+                          "y": 0,
+                          "width": 620,
+                          "height": 104,
+                          "fill": "#E6FBF4",
+                          "cornerRadius": 6,
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "m3ab1",
+                              "name": "msg3AILine1",
+                              "content": "建议话术：理解用户诉求，先共情再提供方案选项",
+                              "fill": "#333333",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "bold"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m3ab2",
+                              "name": "msg3AILine2",
+                              "content": "\"张先生，我理解您的顾虑。保单已交 3 期，现在退保可能",
+                              "fill": "#666666",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m3ab3",
+                              "name": "msg3AILine3",
+                              "content": "只能退回现金价值部分。您方便说一下是什么原因想退吗？",
+                              "fill": "#666666",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m3ab4",
+                              "name": "msg3AILine4",
+                              "content": "也许我们能找到更适合您的方案。\"",
+                              "fill": "#666666",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m4user",
+                      "name": "msg4User",
+                      "x": 0,
+                      "y": 0,
+                      "width": 660,
+                      "height": 90,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 6,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m4ut",
+                          "name": "msg4UserTag",
+                          "content": "👤 用户",
+                          "fill": "#333333",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m4ub",
+                          "name": "msg4UserBubble",
+                          "x": 0,
+                          "y": 0,
+                          "width": 550,
+                          "height": 64,
+                          "fill": "#F6F6F6",
+                          "cornerRadius": 6,
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "m4ubt",
+                              "name": "msg4UserText",
+                              "content": "就是觉得性价比不高，而且我朋友买的那个产品保障更多还更便宜，",
+                              "fill": "#333333",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m4ubt2",
+                              "name": "msg4UserText2",
+                              "content": "你们能不能给我降价？或者多加点保障？",
+                              "fill": "#333333",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m5ai",
+                      "name": "msg5AI",
+                      "x": 0,
+                      "y": 0,
+                      "width": 660,
+                      "height": 170,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 6,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m5at",
+                          "name": "msg5AITag",
+                          "content": "🤖 Skill 辅助建议 · 多规则触发",
+                          "fill": "#0ED398",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m5ab",
+                          "name": "msg5AIBubble",
+                          "x": 0,
+                          "y": 0,
+                          "width": 620,
+                          "height": 144,
+                          "fill": "#E6FBF4",
+                          "cornerRadius": 6,
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "m5ab1",
+                              "name": "msg5AILine1",
+                              "content": "📋 触发规则：协商降价 + 产品对比",
+                              "fill": "#0ED398",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "bold"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m5ab2",
+                              "name": "msg5AILine2",
+                              "content": "建议策略：",
+                              "fill": "#333333",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "bold"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m5ab3",
+                              "name": "msg5AILine3",
+                              "content": "① 不直接对比竞品（约束：不得贬低同行）",
+                              "fill": "#666666",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m5ab4",
+                              "name": "msg5AILine4",
+                              "content": "② 可提供保障升级方案（规则：同系列产品可加保）",
+                              "fill": "#666666",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m5ab5",
+                              "name": "msg5AILine5",
+                              "content": "③ 不可承诺降价（约束：费率由监管备案，不可变更）",
+                              "fill": "#D63A49",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "bold"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m5ab6",
+                              "name": "msg5AILine6",
+                              "content": "④ 可赠送健康增值服务（规则：年度活动期间可申请）",
+                              "fill": "#666666",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m6user",
+                      "name": "msg6User",
+                      "x": 0,
+                      "y": 0,
+                      "width": 660,
+                      "height": 90,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 6,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m6ut",
+                          "name": "msg6UserTag",
+                          "content": "👤 用户",
+                          "fill": "#333333",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m6ub",
+                          "name": "msg6UserBubble",
+                          "x": 0,
+                          "y": 0,
+                          "width": 550,
+                          "height": 64,
+                          "fill": "#F6F6F6",
+                          "cornerRadius": 6,
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "m6ubt",
+                              "name": "msg6UserText",
+                              "content": "那增值服务是什么？我要是升级保障的话费用怎么算？",
+                              "fill": "#333333",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m6ubt2",
+                              "name": "msg6UserText2",
+                              "content": "算了，我还是退吧，太麻烦了",
+                              "fill": "#333333",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "m7ai",
+                      "name": "msg7AI",
+                      "x": 0,
+                      "y": 0,
+                      "width": 660,
+                      "height": 150,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 6,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 0,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m7at",
+                          "name": "msg7AITag",
+                          "content": "🤖 Skill 辅助建议 · 挽留 + 答疑",
+                          "fill": "#0ED398",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "m7ab",
+                          "name": "msg7AIBubble",
+                          "x": 0,
+                          "y": 0,
+                          "width": 620,
+                          "height": 124,
+                          "fill": "#E6FBF4",
+                          "cornerRadius": 6,
+                          "layout": "vertical",
+                          "gap": 6,
+                          "padding": 12,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "m7ab1",
+                              "name": "msg7AILine1",
+                              "content": "📋 触发规则：挽留策略 + 退保损失说明",
+                              "fill": "#0ED398",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "bold"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m7ab2",
+                              "name": "msg7AILine2",
+                              "content": "⚠ 检测到用户退缩信号 — 优先挽留",
+                              "fill": "#FF5E13",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "bold"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m7ab3",
+                              "name": "msg7AILine3",
+                              "content": "建议：先说明增值服务（低成本高感知），再给升级方案",
+                              "fill": "#666666",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m7ab4",
+                              "name": "msg7AILine4",
+                              "content": "如用户坚持退保 → 切换到退保流程（Layer 1 骨架接管）",
+                              "fill": "#666666",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m7ab5",
+                              "name": "msg7AILine5",
+                              "content": "约束：不得阻碍用户行使退保权利",
+                              "fill": "#D63A49",
+                              "fontFamily": "Inter",
+                              "fontSize": 13,
+                              "fontWeight": "bold"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "iRulePanel",
+              "name": "RulePanel",
+              "x": 720,
+              "y": 0,
+              "width": 384,
+              "height": 1500,
+              "fill": "#FFFFFF",
+              "cornerRadius": 6,
+              "layout": "vertical",
+              "gap": 0,
+              "padding": 0,
+              "stroke": { "thickness": 1, "fill": "#E0E0E0" },
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "iRpHd",
+                  "name": "RuleHeader",
+                  "x": 0,
+                  "y": 0,
+                  "width": 384,
+                  "height": 48,
+                  "fill": "#F6F6F6",
+                  "cornerRadius": 0,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 14,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "iRpHt",
+                      "name": "ruleHeaderTitle",
+                      "content": "📋 Skill 规则引擎 · 实时状态",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "bold"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "iRpBody",
+                  "name": "RuleBody",
+                  "x": 0,
+                  "y": 48,
+                  "width": 384,
+                  "height": 1452,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 0,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "iRpSt",
+                      "name": "ruleSectionTag",
+                      "content": "当前激活规则",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iR1",
+                      "name": "Rule1",
+                      "x": 0,
+                      "y": 0,
+                      "width": 352,
+                      "height": 120,
+                      "fill": "#E6FBF4",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iR1n",
+                          "name": "rule1Name",
+                          "content": "🟢 协商降价",
+                          "fill": "#0ED398",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR1w",
+                          "name": "rule1When",
+                          "content": "when: 用户提及价格/性价比",
+                          "fill": "#666666",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR1c",
+                          "name": "rule1Can",
+                          "content": "can: 提供升级方案、赠送增值服务",
+                          "fill": "#666666",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR1m",
+                          "name": "rule1Must",
+                          "content": "must: 不得承诺降价、不得贬低同行",
+                          "fill": "#D63A49",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iR2",
+                      "name": "Rule2",
+                      "x": 0,
+                      "y": 0,
+                      "width": 352,
+                      "height": 120,
+                      "fill": "#E6FBF4",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iR2n",
+                          "name": "rule2Name",
+                          "content": "🟢 挽留策略",
+                          "fill": "#0ED398",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR2w",
+                          "name": "rule2When",
+                          "content": "when: 用户表达退保意愿",
+                          "fill": "#666666",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR2c",
+                          "name": "rule2Can",
+                          "content": "can: 说明退保损失、提供替代方案",
+                          "fill": "#666666",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR2m",
+                          "name": "rule2Must",
+                          "content": "must: 不得阻碍退保权利、不得虚假承诺",
+                          "fill": "#D63A49",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iR3",
+                      "name": "Rule3",
+                      "x": 0,
+                      "y": 0,
+                      "width": 352,
+                      "height": 120,
+                      "fill": "#E6FBF4",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iR3n",
+                          "name": "rule3Name",
+                          "content": "🟢 产品对比答疑",
+                          "fill": "#0ED398",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR3w",
+                          "name": "rule3When",
+                          "content": "when: 用户提及竞品/朋友推荐",
+                          "fill": "#666666",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR3c",
+                          "name": "rule3Can",
+                          "content": "can: 客观说明产品差异、强调自身优势",
+                          "fill": "#666666",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR3m",
+                          "name": "rule3Must",
+                          "content": "must: 不得贬低竞品、不得编造对比数据",
+                          "fill": "#D63A49",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iRDiv",
+                      "name": "RuleDivider",
+                      "x": 16,
+                      "y": 0,
+                      "width": 352,
+                      "height": 1,
+                      "fill": "#E0E0E0",
+                      "cornerRadius": 0,
+                      "layout": "none"
+                    },
+                    {
+                      "type": "text",
+                      "id": "iRpSt2",
+                      "name": "ruleSectionTag2",
+                      "content": "待命中规则",
+                      "fill": "#909090",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iR4",
+                      "name": "Rule4",
+                      "x": 0,
+                      "y": 0,
+                      "width": 352,
+                      "height": 90,
+                      "fill": "#F6F6F6",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iR4n",
+                          "name": "rule4Name",
+                          "content": "⚪ 退保流程",
+                          "fill": "#909090",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR4w",
+                          "name": "rule4When",
+                          "content": "when: 用户确认退保（切换至 Layer 1 骨架流程）",
+                          "fill": "#909090",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iR5",
+                      "name": "Rule5",
+                      "x": 0,
+                      "y": 0,
+                      "width": 352,
+                      "height": 90,
+                      "fill": "#F6F6F6",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 6,
+                      "padding": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iR5n",
+                          "name": "rule5Name",
+                          "content": "⚪ 情绪安抚",
+                          "fill": "#909090",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "bold"
+                        },
+                        {
+                          "type": "text",
+                          "id": "iR5w",
+                          "name": "rule5When",
+                          "content": "when: 检测到用户愤怒/焦虑情绪",
+                          "fill": "#909090",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iRDiv2",
+                      "name": "RuleDivider2",
+                      "x": 16,
+                      "y": 0,
+                      "width": 352,
+                      "height": 1,
+                      "fill": "#E0E0E0",
+                      "cornerRadius": 0,
+                      "layout": "none"
+                    },
+                    {
+                      "type": "text",
+                      "id": "iRpSt3",
+                      "name": "ruleSectionTag3",
+                      "content": "对话触发记录",
+                      "fill": "#333333",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "bold"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iLog1",
+                      "name": "Log1",
+                      "x": 0,
+                      "y": 0,
+                      "width": 352,
+                      "height": 36,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 8,
+                      "stroke": { "thickness": 1, "fill": "#EBEBEB" },
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iLg1t",
+                          "name": "log1Text",
+                          "content": "10:23  触发「协商降价」— 用户提及性价比",
+                          "fill": "#666666",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iLog2",
+                      "name": "Log2",
+                      "x": 0,
+                      "y": 0,
+                      "width": 352,
+                      "height": 36,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 4,
+                          "padding": 8,
+                      "stroke": { "thickness": 1, "fill": "#EBEBEB" },
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iLg2t",
+                          "name": "log2Text",
+                          "content": "10:24  触发「产品对比」— 用户提及朋友产品",
+                          "fill": "#666666",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iLog3",
+                      "name": "Log3",
+                      "x": 0,
+                      "y": 0,
+                      "width": 352,
+                      "height": 36,
+                      "fill": "#FFFFFF",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 4,
+                          "padding": 8,
+                      "stroke": { "thickness": 1, "fill": "#EBEBEB" },
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iLg3t",
+                          "name": "log3Text",
+                          "content": "10:25  触发「挽留策略」— 检测到退缩信号",
+                          "fill": "#FF5E13",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iLogNote",
+                      "name": "logNote",
+                      "x": 0,
+                      "y": 0,
+                      "width": 352,
+                      "height": 52,
+                      "fill": "#FFF0EA",
+                      "cornerRadius": 4,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": 10,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iLgNt",
+                          "name": "logNoteText",
+                          "content": "⚠ 新场景发现：用户追问增值服务细节 — 当前无对应规则，建议新增「增值服务说明」规则",
+                          "fill": "#FF5E13",
+                          "fontFamily": "Inter",
+                          "fontSize": 10,
+                          "fontWeight": "bold"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jSumCard",
+          "name": "SummaryCard",
+          "x": 48,
+          "y": 2880,
+          "width": 1104,
+          "height": 100,
+          "fill": "#E6FBF4",
+          "cornerRadius": 6,
+          "layout": "vertical",
+          "gap": 8,
+          "padding": 20,
+          "stroke": { "thickness": 1, "fill": "#0ED398" },
+          "children": [
+            {
+              "type": "text",
+              "id": "jSmT1",
+              "name": "summaryLine1",
+              "content": "💡 核心洞察：SOP 管确定性骨架，Skill 管不确定性协商。规则定义边界（what），AI 在边界内自由发挥（how），对话数据持续反哺规则库。",
+              "fill": "#0ED398",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            {
+              "type": "text",
+              "id": "jSmT2",
+              "name": "summaryLine2",
+              "content": "右侧规则面板的「新场景发现」提示即为 Layer 3 闭环的入口 — 每次对话都可能产生规则增量，系统越用越聪明。",
+              "fill": "#666666",
+              "fontFamily": "Inter",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
