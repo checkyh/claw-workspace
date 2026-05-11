@@ -8,6 +8,11 @@
 
 cd /home/ubuntu/AssetManage-main
 
+# 加载环境变量（Supabase 凭证）
+set -a
+source .env
+set +a
+
 LOGFILE="/tmp/analysis_$(date +%Y%m%d).log"
 OUTFILE="/tmp/analysis_result_$(date +%Y%m%d).txt"
 JSONFILE="/tmp/analysis_news_$(date +%Y%m%d).json"
@@ -16,7 +21,7 @@ JSONFILE="/tmp/analysis_news_$(date +%Y%m%d).json"
 ./venv-run python -c "
 import sys, json
 from src.analyzers.enhanced_report import run_enhanced_analysis
-result = run_enhanced_analysis(run_backtest=True, min_win_rate=40.0)
+result = run_enhanced_analysis(run_backtest=False, min_win_rate=40.0)
 print(result)
 " > "$LOGFILE" 2>&1
 EXIT=$?
