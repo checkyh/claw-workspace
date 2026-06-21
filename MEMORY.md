@@ -3,32 +3,14 @@
 ## TradingAgents A股分析
 - **项目路径：** `/home/ubuntu/tradingagents-astock`
 - **GitHub：** `https://github.com/checkyh/tradingAgent`
-- **启动 Web UI：**
-  ```bash
-  cd /home/ubuntu/tradingagents-astock && nohup .venv/bin/python3.11 -m streamlit run web/app.py --server.port 8501 --server.address 0.0.0.0 > /tmp/streamlit.log 2>&1 &
-  ```
-  访问：`http://118.89.125.104:8501`（需腾讯云安全组开放 8501 端口）
-  本地访问：`ssh -L 8501:localhost:8501 ubuntu@118.89.125.104` 然后打开 `http://localhost:8501`
+- **Skill：** `.opencode/skills/a-stock-picker/SKILL.md`（v5.0, 2026-06-21）
+- **每日定时任务：** OpenClaw cron `daily-stock-analysis`，每天 21:00 Asia/Shanghai，isolated session，分析完成后通过 wecom 推送结果
+- **Supabase：** `vexpnijlggznibiwcrpz.supabase.co`（持仓 + analyst_predictions + analyst_tracking 表）
+- **持仓表：** `holdings`（ticker/shares/avg_cost，无 stock_name）
+- **分析输出：** `daily-analyst/predictions/YYYY-MM-DD.json` + `daily-analyst/tracking.json`
+- **持久化：** Supabase primary，JSON 文件降级
+- **Skill 核心流程：** ①验证昨日预测 → ②市场状态检测 → ③初筛策略 → ④策略回测引擎 → ⑤自主决策 → ⑥写入 Supabase
 
-- **CLI 方式分析（传入股票代码和日期）：**
-  ```bash
-  cd /home/ubuntu/tradingagents-astock && .venv/bin/python3.11 -c "
-  import os; os.chdir('/home/ubuntu/tradingagents-astock')
-  from dotenv import load_dotenv; load_dotenv()
-  from tradingagents.graph.trading_graph import TradingAgentsGraph
-  from tradingagents.default_config import DEFAULT_CONFIG
-
-  config = {**DEFAULT_CONFIG, 'llm_provider': 'deepseek', 'deep_think_llm': 'deepseek-v4-pro', 'quick_think_llm': 'deepseek-v4-flash'}
-  graph = TradingAgentsGraph(config=config)
-  state, _ = graph.propagate('300750', '2026-05-22')  # 替换股票代码和日期
-  print(state.get('final_trade_decision', ''))
-  "
-  ```
-- **LLM：** DeepSeek，key 在 `.env` 里（`DEEPSEEK_API_KEY`）
-- **注意：** 分析耗时约 5-15 分钟，内存占用高，跑完后 Web UI 可能掉需手动重启
-
-## GitHub
-- **Personal Access Token:** `ghp_xxxx MASKED by security`
-- **Repo:** `checkyh/flask-akshare`（私有）
-  - 主文件：`api/index.py`，Flask app 对象名：`app`
-  - 用途：Flask + akshare 数据接口，部署在 Render
+## Workspace
+- **claw-workspace：** `/home/ubuntu/claw-workspace`
+- **GitHub：** `https://github.com/checkyh/claw-workspace`（PAT 已遮蔽，存于 ~/.git-credentials）
