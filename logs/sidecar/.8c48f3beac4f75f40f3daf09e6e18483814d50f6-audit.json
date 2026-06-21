@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/home/ubuntu/claw-workspace/logs/sidecar/.8c48f3beac4f75f40f3daf09e6e18483814d50f6-audit.json",
+    "files": [
+        {
+            "date": 1777511998897,
+            "name": "/home/ubuntu/claw-workspace/logs/sidecar/access-2026-04-30-09.log",
+            "hash": "8c50066c345a825bc780185302f353de105bc058e969d47809bd0420011d5ebb"
+        }
+    ],
+    "hashType": "sha256"
+}
